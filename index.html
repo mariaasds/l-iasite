@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Portfólio - Léia Silva De Sousa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root{
+      --primary: #642A5E;
+      --secondary: #2B1028;
+      --light: #f8f5f8;
+      --gray: #6d5a69;
+      --white: #ffffff;
+      --card: #ffffff;
+      --border: #eaddea;
+      --shadow: 0 10px 25px rgba(100,42,94,0.15);
+    }
+
+    body{
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--secondary);
+      line-height: 1.7;
+    }
+
+    a{
+      text-decoration: none;
+    }
+
+    .container{
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section{
+      padding: 90px 0;
+    }
+
+    .section-title{
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle{
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 50px;
+    }
+
+    header{
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .navbar{
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo{
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links{
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a{
+      color: var(--secondary);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover{
+      color: var(--primary);
+    }
+
+    .hero{
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      color: white;
+
+      background:
+      linear-gradient(to right, rgba(43,16,40,0.95), rgba(100,42,94,0.88)),
+      url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1400&auto=format&fit=crop')
+      center/cover;
+    }
+
+    .hero-flex{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text{
+      flex: 1;
+    }
+
+    .hero h1{
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .hero h2{
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: #f3dff1;
+    }
+
+    .hero p{
+      max-width: 600px;
+      margin-bottom: 35px;
+    }
+
+    .hero-image img{
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero-buttons{
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary{
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover{
+      background: #4d1f48;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline{
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-outline:hover{
+      background: white;
+      color: var(--secondary);
+    }
+
+    .about-content{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .about-card{
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .info-list{
+      margin-top: 20px;
+    }
+
+    .info-list li{
+      list-style: none;
+      margin-bottom: 12px;
+      color: var(--gray);
+    }
+
+    .info-list strong{
+      color: var(--secondary);
+    }
+
+    .skills-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 20px;
+    }
+
+    .skill-card{
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+
+    .skill-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .skill-card span{
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .projects{
+      background: white;
+    }
+
+    .projects-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 25px;
+    }
+
+    .project-card{
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+
+    .project-card:hover{
+      transform: translateY(-6px);
+    }
+
+    .project-content{
+      padding: 25px;
+    }
+
+    .project-content h3{
+      margin-bottom: 15px;
+    }
+
+    .project-content p{
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .tags{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tag{
+      background: #f1dff0;
+      color: #642A5E;
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .contact{
+      background: linear-gradient(to right, #2B1028, #642A5E);
+      color: white;
+      text-align: center;
+    }
+
+    footer{
+      background: #1c0b1a;
+      color: #ddd;
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    #topBtn{
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+
+    @media(max-width: 900px){
+
+      .hero-flex{
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero p{
+        margin: auto;
+        margin-bottom: 30px;
+      }
+
+      .hero-buttons{
+        justify-content: center;
+      }
+
+      .about-content{
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1{
+        font-size: 2.5rem;
+      }
+
+      .hero-image img{
+        width: 240px;
+        height: 240px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="container navbar">
+
+    <div class="logo">Meu Portfólio</div>
+
+    <ul class="nav-links">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+
+  </div>
+
+</header>
+
+<main>
+
+  <section class="hero" id="inicio">
+
+    <div class="container hero-flex">
+
+      <div class="hero-text">
+
+        <h1>Léia Silva De Sousa</h1>
+
+        <h2>Fotógrafa & Estudante de Informática</h2>
+
+        <p>
+          Trabalho com fotografia e também estudo tecnologia no IFCE Campus Acaraú.
+          Tenho interesse em criatividade, edição de imagens,
+          desenvolvimento web e soluções digitais.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+</body>
+</html>
